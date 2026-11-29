@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MannSakhi AI — Colorful Interactive Mental Wellness Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fffaf5;
+            --white: #ffffff;
+            --navy: #1e293b;
+            --muted: #475569;
+            --coral: #ff6b6b;
+            --peach: #ff9f43;
+            --teal: #10ac84;
+            --sky: #2e86de;
+            --purple: #8854d0;
+            --pink: #f368e0;
+            --card-shadow: 0 16px 36px rgba(30, 41, 59, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(180deg, #fff5f7 0%, #f0f9ff 35%, #f3fdf8 70%, #fffaf0 100%);
+            color: var(--navy);
+            line-height: 1.68;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Top Rainbow Progress Bar */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--coral), var(--peach), var(--teal), var(--sky), var(--purple));
+            z-index: 9999;
+        }
+
+        /* Sticky Bright Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 2px solid #f1f5f9;
+            padding: 14px 28px;
+        }
+
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.35);
+        }
+
+        .logo-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--purple), var(--coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--coral);
+        }
+
+        .sos-pill {
+            background: linear-gradient(135deg, #ee5253, #ff6b6b);
+            color: #fff !important;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(238, 82, 83, 0.35);
+            animation: gentlePulse 2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Hero Banner with Story Image */
+        .hero {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 56px 22px 72px 22px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .tag-chip {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            color: #2d3436;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            letter-spacing: 0.4px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+            line-height: 1.15;
+            margin-bottom: 16px;
+            color: var(--navy);
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, var(--coral), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.06rem;
+            color: var(--muted);
+            margin-bottom: 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, var(--purple), var(--coral));
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(136, 84, 208, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-soft {
+            background: #fff;
+            color: var(--purple);
+            border: 2px solid var(--purple);
+            padding: 12px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-soft:hover {
+            background: #f3e8ff;
+        }
+
+        .hero-art-card {
+            background: #fff;
+            padding: 14px;
+            border-radius: 26px;
+            box-shadow: var(--card-shadow);
+            border: 3px solid #ffe4e6;
+            animation: floatCard 5s ease-in-out infinite;
+        }
+
+        .hero-art-card img {
+            width: 100%;
+            border-radius: 18px;
+            display: block;
+            object-fit: cover;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Animated Story Chapters */
+        .section-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 64px 22px;
+        }
+
+        .section-title-box {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+        }
+
+        .section-title-box h2 {
+            font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+            margin-bottom: 10px;
+        }
+
+        .section-title-box p {
+            color: var(--muted);
+            font-size: 1.04rem;
+        }
+
+        .story-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 42px;
+            align-items: center;
+            background: #fff;
+            border-radius: 28px;
+            padding: 32px;
+            margin-bottom: 36px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid #f1f5f9;
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .story-row.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-row.reverse .story-img-box {
+            order: 2;
+        }
+
+        .story-img-box img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            border-radius: 20px;
+            display: block;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+        }
+
+        .chapter-pill {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+        }
+
+        .pill-1 { background: #e0e7ff; color: #4338ca; }
+        .pill-2 { background: #fce7f3; color: #be185d; }
+        .pill-3 { background: #d1fae5; color: #047857; }
+
+        .story-text h3 {
+            font-size: 1.75rem;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .story-text p {
+            color: var(--muted);
+            font-size: 1.02rem;
+            margin-bottom: 14px;
+        }
+
+        /* Interactive Story Mood Chooser */
+        .mood-strip {
+            background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 50%, #e0f2fe 100%);
+            border-radius: 28px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            margin-top: 20px;
+        }
+
+        .mood-btns {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .mood-btn {
+            background: #fff;
+            border: 2px solid transparent;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--navy);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: all 0.2s;
+        }
+
+        .mood-btn:hover, .mood-btn.active {
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .mood-reply {
+            max-width: 680px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.9);
+            padding: 18px 24px;
+            border-radius: 18px;
+            font-weight: 600;
+            color: var(--navy);
+            border-left: 5px solid var(--teal);
+        }
+
+        /* Colorful Interactive Chatbot */
+        .chat-box-shell {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(136, 84, 208, 0.16);
+            border: 2px solid #ede9fe;
+        }
+
+        .chat-banner {
+            background: linear-gradient(90deg, var(--purple), var(--coral));
+            color: #fff;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-stream {
+            height: 350px;
+            overflow-y: auto;
+            padding: 22px;
+            background: #faf8ff;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .msg {
+            max-width: 82%;
+            padding: 13px 18px;
+            border-radius: 18px;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            animation: slideUp 0.25s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-bot {
+            background: #fff;
+            color: var(--navy);
+            border: 1.5px solid #e9d5ff;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-user {
+            background: linear-gradient(135deg, var(--sky), var(--purple));
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .quick-bar {
+            padding: 12px 18px;
+            background: #f3e8ff;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .q-chip {
+            background: #fff;
+            color: var(--purple);
+            border: 1.5px solid #d8b4fe;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .q-chip:hover {
+            background: var(--purple);
+            color: #fff;
+        }
+
+        .chat-input-bar {
+            display: flex;
+            border-top: 1.5px solid #ede9fe;
+            background: #fff;
+        }
+
+        .chat-input-bar input {
+            flex: 1;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.96rem;
+            outline: none;
+        }
+
+        .chat-input-bar button {
+            background: linear-gradient(135deg, var(--teal), var(--sky));
+            color: #fff;
+            border: none;
+            padding: 0 28px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Breathing & Helpline Section */
+        .calm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .calm-card {
+            background: linear-gradient(135deg, #e0f2fe, #d1fae5);
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .breath-bubble {
+            width: 150px;
+            height: 150px;
+            margin: 18px auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sky), var(--teal));
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 12px 30px rgba(16, 172, 132, 0.35);
+            animation: breathe 8s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.85); }
+            50% { transform: scale(1.12); }
+        }
+
+        .helpline-card {
+            background: linear-gradient(135deg, #ffe4e6, #fef3c7);
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+            border: 2px solid #fecdd3;
+        }
+
+        .helpline-big {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            color: #be123c;
+            margin: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            background: #fff;
+            border-top: 2px solid #f1f5f9;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 850px) {
+            .hero, .story-row, .calm-grid {
+                grid-template-columns: 1fr;
+            }
+            .story-row.reverse .story-img-box {
+                order: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progressBar"></div>
+
+    <!-- Bright Navbar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#top" class="logo-wrap">
+                <div class="logo-badge">MS</div>
+                <span class="logo-text">MannSakhi AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="#story">Visual Story</a>
+                <a href="#chatbot">Sakhi Chat</a>
+                <a href="#calm">Calm &amp; Help</a>
+                <a href="#calm" class="sos-pill">📞 24/7 Help: 14416</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Colorful Storybook Hero -->
+    <header id="top" class="hero">
+        <div>
+            <span class="tag-chip">🌸 Interactive Wellness Story &bull; Zero-PII &bull; Hindi &amp; English</span>
+            <h1>A Bright, Safe Space Where <span class="highlight">Every Woman Is Heard</span></h1>
+            <p><strong>MannSakhi AI</strong> is an interactive mental wellness story and private emotional screener built for female students, working women, and young mothers—with zero login and zero data tracking.</p>
+            <div class="hero-actions">
+                <a href="#chatbot" class="btn-main">💬 Talk to MannSakhi</a>
+                <a href="#story" class="btn-soft">📖 Read the Story</a>
+            </div>
+        </div>
+        <div class="hero-art-card">
+            <img src="story-hero.png" alt="Vibrant storybook illustration of a peaceful woman in a sunlit garden with butterflies">
+        </div>
+    </header>
+
+    <!-- Animated 3-Chapter Visual Story -->
+    <section id="story" class="section-wrap">
+        <div class="section-title-box">
+            <span class="tag-chip">✨ Scroll Through Her Story</span>
+            <h2>From Silent Worry to <span class="highlight">Hopeful Strength</span></h2>
+            <p>See how MannSakhi AI supports women step by step in their own language.</p>
+        </div>
+
+        <!-- Chapter 1 -->
+        <div class="story-row reveal-card">
+            <div class="story-img-box">
+                <img src="story-ch1.png" alt="Illustration of an Indian student feeling overwhelmed by stress">
+            </div>
+            <div class="story-text">
+                <span class="chapter-pill pill-1">Chapter 1 &bull; The Hidden Weight</span>
+                <h3>When Thoughts Feel Too Heavy</h3>
+                <p>Many students, working women, and young mothers carry daily stress, sleeplessness, and anxiety silently because of social stigma or fear of judgment.</p>
+                <p>Without a safe place to talk, small worries slowly build up inside.</p>
+            </div>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="story-row reverse reveal-card">
+            <div class="story-img-box">
+                <img src="story-ch2.png" alt="Illustration of a woman smiling while chatting with MannSakhi AI">
+            </div>
+            <div class="story-text">
+                <span class="chapter-pill pill-2">Chapter 2 &bull; A Friendly Companion</span>
+                <h3>Sharing Freely in Hindi &amp; English</h3>
+                <p>With <strong>MannSakhi AI</strong>, there is no sign-up form, no phone number, and no judgment (100% Zero-PII privacy).</p>
+                <p>Gentle conversational check-ins inspired by PHQ-9 &amp; GAD-7 help her understand her emotions in simple, comforting words.</p>
+            </div>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="story-row reveal-card">
+            <div class="story-img-box">
+                <img src="story-ch3.png" alt="Illustration of a joyful woman under a bright rainbow sky">
+            </div>
+            <div class="story-text">
+                <span class="chapter-pill pill-3">Chapter 3 &bull; Light &amp; Support</span>
+                <h3>Guided Relief &amp; Real Human Care</h3>
+                <p>After checking in, she receives calming breathing steps, self-care ideas, and direct toll-free connection to India's 24/7 <strong>Tele-MANAS (14416)</strong> counselors.</p>
+                <p>Supporting SDG 3 (Good Health) and SDG 5 (Gender Equality) across Tier-2, Tier-3, and rural communities.</p>
+            </div>
+        </div>
+
+        <!-- Interactive Mood Story Box -->
+        <div class="mood-strip">
+            <h3 style="font-size: 1.6rem;">🌈 Tap How You Are Feeling Today</h3>
+            <div class="mood-btns">
+                <button class="mood-btn active" onclick="pickMood('stress', this)">😓 Stressed &amp; Tired</button>
+                <button class="mood-btn" onclick="pickMood('sad', this)">🌧️ Sad or Lonely</button>
+                <button class="mood-btn" onclick="pickMood('worry', this)">💓 Anxious &amp; Restless</button>
+                <button class="mood-btn" onclick="pickMood('calm', this)">🌻 Calm &amp; Hopeful</button>
+            </div>
+            <div class="mood-reply" id="moodReply">
+                "Take a gentle pause. You are doing your best—breathe slowly and let MannSakhi support you one step at a time."
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Bilingual Chatbot -->
+    <section id="chatbot" class="section-wrap">
+        <div class="section-title-box">
+            <span class="tag-chip">💬 Live Interactive Companion</span>
+            <h2>Chat with <span class="highlight">MannSakhi AI</span></h2>
+            <p>Try a private check-in in English or Hindi—no personal data is ever saved.</p>
+        </div>
+
+        <div class="chat-box-shell">
+            <div class="chat-banner">
+                <strong>🌸 MannSakhi AI Companion</strong>
+                <span style="font-size: 0.82rem; background: rgba(255,255,255,0.22); padding: 4px 12px; border-radius: 999px;">100% Private &bull; Zero-PII</span>
+            </div>
+            <div class="chat-stream" id="chatBox">
+                <div class="msg msg-bot">
+                    Namaste! Main <strong>MannSakhi AI</strong> hoon 🌸<br><br>
+                    Yahan aap bina apna naam ya number bataye apne mann ki baat kar sakti hain. How are you feeling today? (आज आप कैसा महसूस कर रही हैं?)
+                </div>
+            </div>
+            <div class="quick-bar">
+                <button class="q-chip" onclick="sendQuick('I feel stressed about studies')">😓 Stressed about studies</button>
+                <button class="q-chip" onclick="sendQuick('Mujhe thoda udaas aur akela lag raha hai')">🌧️ उदास लग रहा है</button>
+                <button class="q-chip" onclick="sendQuick('I am having trouble sleeping')">🌙 Trouble sleeping</button>
+                <button class="q-chip" onclick="sendQuick('Show me helpline number')">📞 Helpline 14416</button>
+            </div>
+            <div class="chat-input-bar">
+                <input type="text" id="userInput" placeholder="Write in English or Hindi..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()">Send ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calm Zone & 24/7 Helpline -->
+    <section id="calm" class="section-wrap">
+        <div class="calm-grid">
+            <div class="calm-card">
+                <h3 style="font-size: 1.5rem;">🧘‍♀️ 1-Minute Calm Breathing</h3>
+                <p style="color: var(--muted); font-size: 0.95rem;">Follow the circle: breathe in as it grows, breathe out as it shrinks.</p>
+                <div class="breath-bubble" id="breathLabel">Breathe In</div>
+                <p style="font-weight: 700; color: var(--teal); font-size: 0.9rem;">4s Inhale &bull; 4s Exhale</p>
+            </div>
+
+            <div class="helpline-card">
+                <span class="chapter-pill pill-2" style="width: fit-content;">24/7 Free Government Support</span>
+                <h3 style="font-size: 1.65rem;">Tele-MANAS Helpline</h3>
+                <p style="color: var(--muted); font-size: 0.96rem;">Need to talk to a real counselor? Free, confidential support is available 24/7 in Hindi, English &amp; regional languages.</p>
+                <div class="helpline-big">📞 14416 / 1800-891-4416</div>
+                <p style="font-size: 0.85rem; color: var(--muted);"><em>Disclaimer: MannSakhi AI is an awareness &amp; screening prototype, not a medical diagnosis.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        MannSakhi AI &bull; Colorful Interactive Mental Wellness Story &amp; Screener &bull; Zero-PII Design
+    </footer>
+
+    <script>
+        // Scroll Progress & Story Card Reveal
+        window.addEventListener('scroll', () => {
+            const scrolled = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight)) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+
+            document.querySelectorAll('.reveal-card').forEach(card => {
+                if (card.getBoundingClientRect().top < window.innerHeight - 80) {
+                    card.classList.add('show');
+                }
+            });
+        });
+        window.dispatchEvent(new Event('scroll'));
+
+        // Mood Switcher
+        const replies = {
+            stress: '"Take a gentle pause. You are doing your best—breathe slowly and let MannSakhi support you one step at a time."',
+            sad: '"Even on quiet days, you are never truly alone. Sharing your feelings is the first bright step toward feeling lighter."',
+            worry: '"Place a hand over your heart and take one slow breath. Restlessness passes like clouds—you are safe right now."',
+            calm: '"That peaceful energy is wonderful! Keep nurturing your mind with small daily breaks and kindness."'
+        };
+
+        function pickMood(key, btn) {
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('moodReply').innerText = replies[key];
+        }
+
+        // Breathing Text Sync
+        let inhale = true;
+        setInterval(() => {
+            inhale = !inhale;
+            document.getElementById('breathLabel').innerText = inhale ? 'Breathe In' : 'Breathe Out';
+        }, 4000);
+
+        // Chatbot
+        let step = 0;
+        function addMsg(html, who) {
+            const box = document.getElementById('chatBox');
+            const div = document.createElement('div');
+            div.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
+            div.innerHTML = html;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendQuick(text) {
+            document.getElementById('userInput').value = text;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const inp = document.getElementById('userInput');
+            const txt = inp.value.trim();
+            if (!txt) return;
+            addMsg(txt, 'user');
+            inp.value = '';
+
+            setTimeout(() => {
+                const low = txt.toLowerCase();
+                if (low.includes('help') || low.includes('suicide') || low.includes('harm') || low.includes('crisis') || low.includes('helpline') || low.includes('14416')) {
+                    addMsg("Aap akeli nahi hain 💜 Free &amp; confidential 24/7 support is ready at Government <strong>Tele-MANAS</strong>:<br><br>📞 <strong>Call Toll-Free: 14416</strong> or <strong>1800-891-4416</strong>.", 'bot');
+                    return;
+                }
+                if (step === 0) {
+                    step++;
+                    addMsg("Thank you for sharing that 🌸 Over the past 2 weeks, have you felt low energy or less interest in daily activities?<br><br>(पिछले 2 हफ्तों में क्या आपको थकान या रोज़ के कामों में मन कम लगना महसूस हुआ है?)", 'bot');
+                } else if (step === 1) {
+                    step++;
+                    addMsg("I hear you. Carrying daily pressure without rest is tough. How has your sleep been lately?<br><br>(क्या आपकी नींद पर भी इसका असर पड़ रहा है?)", 'bot');
+                } else {
+                    step = 0;
+                    addMsg("Shukriya apne mann ki baat baantne ke liye ✨ Try the 1-Minute Calm Breathing below, or speak privately with a trained counselor anytime at <strong>Tele-MANAS: 14416</strong>.", 'bot');
+                }
+            }, 380);
+        }
+    </script>
+</body>
+</html>
